@@ -1,3 +1,4 @@
+using MealApp.Helpers;
 using MealApp.Models;
 using Microsoft.Maui.Controls.Shapes;
 using Plugin.Maui.CalendarStore;
@@ -69,21 +70,23 @@ namespace MealApp.Controls
             {
                 int row = hour - startHour;
 
-                TimelineGrid.Add(new Label
+                var hourLabel = new Label
                 {
                     Text = $"{hour:00}:00",
                     FontSize = 12,
-                    TextColor = Colors.Gray,
                     VerticalOptions = LayoutOptions.Start,
-                }, 0, row);
+                };
+                ThemeColors.Apply(hourLabel, Label.TextColorProperty, "TextSecondary");
+                TimelineGrid.Add(hourLabel, 0, row);
 
-                TimelineGrid.Add(new BoxView
+                var hourLine = new BoxView
                 {
                     HeightRequest = 1,
-                    BackgroundColor = Colors.LightGray,
                     HorizontalOptions = LayoutOptions.Fill,
                     VerticalOptions = LayoutOptions.Start,
-                }, 1, row);
+                };
+                ThemeColors.Apply(hourLine, VisualElement.BackgroundColorProperty, "Divider");
+                TimelineGrid.Add(hourLine, 1, row);
             }
 
             if (Entries == null) return;

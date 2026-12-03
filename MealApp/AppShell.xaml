@@ -7,12 +7,12 @@
     xmlns:pages="clr-namespace:MealApp.Views"
     Title="MealApp">
 
-    
 
-    <TabBar Shell.TabBarBackgroundColor="#F5EFE0"
-        Shell.TabBarForegroundColor="#C0533A"
-        Shell.TabBarTitleColor="#C0533A"
-        Shell.TabBarUnselectedColor="#7A6E64">
+
+    <TabBar Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource TabBarLight}, Dark={StaticResource TabBarDark}}"
+    Shell.TabBarForegroundColor="#C0533A"
+    Shell.TabBarTitleColor="#C0533A"
+    Shell.TabBarUnselectedColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}">
 
         <Tab Title="Gerichte" Icon="mealpageicon.svg">
             <ShellContent ContentTemplate="{DataTemplate local:MainPage}"/>
