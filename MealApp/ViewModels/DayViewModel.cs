@@ -1,7 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using MealApp.Models;
 using MealApp.Services;
-using Plugin.Maui.CalendarStore;
 
 namespace MealApp.ViewModels
 {
@@ -31,8 +30,7 @@ namespace MealApp.ViewModels
         [ObservableProperty]
         private List<CalendarEntry> entries = new();
 
-        [ObservableProperty]
-        private List<CalendarEvent> systemEvents = new();
+        
 
         private readonly ICalendarService calendarService;
     }
