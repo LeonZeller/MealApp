@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using MealApp.Helpers;
 using MealApp.Models;
 using MealApp.Services;
 using MealApp.ViewModels;
@@ -136,20 +137,22 @@ public partial class AddMealPage : ContentPage
             {
                 Text = match.IsComponent ? $"{match.Name}  🧩" : match.Name,
                 FontSize = 14,
-                TextColor = Color.FromArgb("#2E2723"),
                 Padding = new Thickness(12, 10)
             };
 
             var border = new Border
             {
                 Content = label,
-                Stroke = Color.FromArgb("#E1E1E1"),
                 StrokeThickness = 0.5,
-                BackgroundColor = Colors.White,
                 StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 6 }
             };
 
+            ThemeColors.Apply(label, Label.TextColorProperty, "TextPrimary");
+            ThemeColors.Apply(border, Border.StrokeProperty, "Divider");
+            ThemeColors.Apply(border, VisualElement.BackgroundColorProperty, "CardBackground");
+
             var tap = new TapGestureRecognizer();
+            
             tap.Tapped += (s, e) =>
             {
                 entry.Text = match.Name;

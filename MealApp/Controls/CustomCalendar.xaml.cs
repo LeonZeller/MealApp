@@ -1,4 +1,5 @@
 
+using MealApp.Helpers;
 using MealApp.Models;
 
 namespace MealApp.Controls;
@@ -101,9 +102,14 @@ public partial class CustomCalendar : ContentView
             Text = date.Day.ToString(),
             FontSize = 14,
             HorizontalOptions = LayoutOptions.Center,
-            TextColor = isSelected ? Colors.White : (isToday ? Color.FromArgb("#6B8E4E") : Colors.Black),
+            TextColor = isSelected ? Colors.White : Color.FromArgb("#6B8E4E"),
             FontAttributes = isToday ? FontAttributes.Bold : FontAttributes.None
         };
+
+        if (!isSelected && !isToday)
+        {
+            ThemeColors.Apply(dayLabel, Label.TextColorProperty, "TextPrimary");
+        }
 
         layout.Children.Add(dayLabel);
 
