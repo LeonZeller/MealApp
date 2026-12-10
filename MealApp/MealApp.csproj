@@ -24,7 +24,7 @@
 		<ApplicationTitle>MealApp</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.mealapp</ApplicationId>
+		<ApplicationId>com.leonzeller.mealapp</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>

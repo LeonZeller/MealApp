@@ -363,3 +363,7 @@ MigrationBackup/
 FodyWeavers.xsd
 
 *.zip
+
+# Android-Signierschluessel (niemals ins Repo)
+*.keystore
+*.jks
